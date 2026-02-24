@@ -1,0 +1,6 @@
+names:
+- breast
+nc: 1
+path: D:\opencvbigoo\data\yolo_dataset
+train: images/train
+val: images/val

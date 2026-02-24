@@ -1,0 +1,9 @@
+Command:
+pytest -q tests/test_learning_decision.py -k "prompt_optimizer_suppresses_low_value_uncertain_first"
+
+Result:
+1 passed, 12 deselected
+
+Checks:
+- under near-full budget, uncertain prompt is suppressed
+- feedback_hint cleared when suppressed

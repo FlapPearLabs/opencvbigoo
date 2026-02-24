@@ -1,0 +1,17 @@
+F4 Scope Fidelity Check
+
+Confirmed in-scope implementations:
+- Task10: training governor reason codes + drift training block
+- Task11: safe auto-like gating adds quality_low block path
+- Task12: prompt optimizer suppresses low-value uncertain under near-full budget
+- Task13: reproducible harness + canary gate scripts and tests
+- Task14: runbook with rollback drill and release gate workflow
+
+Out-of-scope avoided:
+- no cloud migration
+- no multi-platform expansion
+- no destructive git operations
+
+Backward compatibility status:
+- legacy learning payload path preserved in /learning/record
+- full pytest suite green

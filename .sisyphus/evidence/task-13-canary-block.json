@@ -1,0 +1,19 @@
+{
+  "score": 0.23000000000000004,
+  "threshold": 0.9,
+  "dimensions": {
+    "A": 0.2,
+    "B": 0.3,
+    "C": 0.2,
+    "D": 0.1,
+    "E": 0.4
+  },
+  "release_blocked": true,
+  "failed_dimensions": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ]
+}

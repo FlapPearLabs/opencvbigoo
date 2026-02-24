@@ -1,0 +1,13 @@
+F2 Code Quality Review
+
+LSP diagnostics:
+- src/local_api/app.py: no errors
+- tests/test_learning_api.py: no errors
+- tests/test_learning_decision.py: no errors
+- tests/test_long_run_scripts.py: no errors
+- scripts/learning_e2e_harness.py: no errors
+- scripts/learning_canary_gate.py: no errors
+
+Full test suite:
+- pytest -q
+- 111 passed, 1 skipped, 5 deselected

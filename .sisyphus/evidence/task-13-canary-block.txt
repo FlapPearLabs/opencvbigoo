@@ -1,0 +1,9 @@
+Command:
+python scripts/learning_canary_gate.py --input .sisyphus/evidence/task-13-canary-input-low.json --output .sisyphus/evidence/task-13-canary-block.json --threshold 0.90
+
+Result:
+- score=0.23
+- release_blocked=true
+
+Evidence JSON:
+- .sisyphus/evidence/task-13-canary-block.json

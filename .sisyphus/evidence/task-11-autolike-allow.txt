@@ -1,0 +1,9 @@
+Command:
+pytest -q tests/test_learning_decision.py -k "override_true"
+
+Result:
+1 passed, 12 deselected
+
+Checks:
+- should_like=true when gates pass
+- feedback_hint=override

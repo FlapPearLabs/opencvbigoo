@@ -1,0 +1,11 @@
+Command:
+pytest -q tests/test_learning_api.py -k "governor_blocks_when_drift_degraded"
+
+Result:
+1 passed, 30 deselected
+
+Checks:
+- train_limited=true
+- train_reason=drift_degraded
+- governor_reason=drift_degraded
+- audit action contains learning_train_decision with same reason

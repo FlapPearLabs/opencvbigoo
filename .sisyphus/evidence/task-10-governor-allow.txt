@@ -1,0 +1,9 @@
+Command:
+pytest -q tests/test_learning_api.py -k "governor_allows_when_gates_pass"
+
+Result:
+1 passed, 30 deselected
+
+Checks:
+- trained=true
+- governor_reason=allowed

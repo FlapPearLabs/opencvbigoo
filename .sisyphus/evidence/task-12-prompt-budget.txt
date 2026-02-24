@@ -1,0 +1,9 @@
+Command:
+pytest -q tests/test_learning_decision.py -k "uncertain_prompt_budget_limit"
+
+Result:
+1 passed, 12 deselected
+
+Checks:
+- first prompt allowed
+- second prompt blocked by budget/cooldown policy

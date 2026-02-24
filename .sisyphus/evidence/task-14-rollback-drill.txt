@@ -1,0 +1,9 @@
+Command:
+pytest -q tests/test_learning_api.py -k "learning_rollback_endpoint or learning_rollback_restores_strategy_snapshot"
+
+Result:
+2 passed, 29 deselected
+
+Checks:
+- rollback endpoint returns rolled_back=true
+- strategy snapshot is restored after rollback

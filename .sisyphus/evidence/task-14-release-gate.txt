@@ -1,0 +1,7 @@
+Release gate checker:
+- input: .sisyphus/evidence/task-13-canary-input-low.json
+- report: .sisyphus/evidence/task-13-canary-block.json
+
+Outcome:
+- score 0.23 < 0.90
+- release blocked with explicit failed dimensions

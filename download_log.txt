@@ -1,0 +1,62 @@
+[32m2026-02-18 16:09:21.926[0m | [1mINFO    [0m | [36m__main__[0m:[36m<module>[0m:[36m60[0m - [1m============================================================[0m
+[32m2026-02-18 16:09:21.926[0m | [1mINFO    [0m | [36m__main__[0m:[36m<module>[0m:[36m61[0m - [1m开始批量下载17个视频[0m
+[32m2026-02-18 16:09:21.926[0m | [1mINFO    [0m | [36m__main__[0m:[36m<module>[0m:[36m62[0m - [1m保存到: D:/素材[0m
+[32m2026-02-18 16:09:21.926[0m | [1mINFO    [0m | [36m__main__[0m:[36m<module>[0m:[36m63[0m - [1m============================================================[0m
+[32m2026-02-18 16:09:21.926[0m | [1mINFO    [0m | [36m__main__[0m:[36mdownload_video[0m:[36m38[0m - [1m
+[1/18] 下载: https://www.bilibili.com/video/BV1LstFz5Egp[0m
+[32m2026-02-18 16:09:29.456[0m | [1mINFO    [0m | [36m__main__[0m:[36mdownload_video[0m:[36m48[0m - [1m[1] ✅ 成功[0m
+[32m2026-02-18 16:09:30.458[0m | [1mINFO    [0m | [36m__main__[0m:[36mdownload_video[0m:[36m38[0m - [1m
+[2/18] 下载: https://www.bilibili.com/video/BV1dctgz6EYH[0m
+[32m2026-02-18 16:09:39.755[0m | [1mINFO    [0m | [36m__main__[0m:[36mdownload_video[0m:[36m48[0m - [1m[2] ✅ 成功[0m
+[32m2026-02-18 16:09:40.757[0m | [1mINFO    [0m | [36m__main__[0m:[36mdownload_video[0m:[36m38[0m - [1m
+[3/18] 下载: https://www.bilibili.com/video/BV1Lctgz6Eqa[0m
+[32m2026-02-18 16:10:06.001[0m | [1mINFO    [0m | [36m__main__[0m:[36mdownload_video[0m:[36m48[0m - [1m[3] ✅ 成功[0m
+[32m2026-02-18 16:10:07.003[0m | [1mINFO    [0m | [36m__main__[0m:[36mdownload_video[0m:[36m38[0m - [1m
+[4/18] 下载: https://www.bilibili.com/video/BV1bYZCYpEKg[0m
+[32m2026-02-18 16:10:14.873[0m | [1mINFO    [0m | [36m__main__[0m:[36mdownload_video[0m:[36m48[0m - [1m[4] ✅ 成功[0m
+[32m2026-02-18 16:10:15.874[0m | [1mINFO    [0m | [36m__main__[0m:[36mdownload_video[0m:[36m38[0m - [1m
+[5/18] 下载: https://www.bilibili.com/video/BV1fVf7YPEWz[0m
+[32m2026-02-18 16:10:22.857[0m | [1mINFO    [0m | [36m__main__[0m:[36mdownload_video[0m:[36m48[0m - [1m[5] ✅ 成功[0m
+[32m2026-02-18 16:10:23.858[0m | [1mINFO    [0m | [36m__main__[0m:[36mdownload_video[0m:[36m38[0m - [1m
+[6/18] 下载: https://www.bilibili.com/video/BV1ui421C72X[0m
+[32m2026-02-18 16:10:32.714[0m | [1mINFO    [0m | [36m__main__[0m:[36mdownload_video[0m:[36m48[0m - [1m[6] ✅ 成功[0m
+[32m2026-02-18 16:10:33.715[0m | [1mINFO    [0m | [36m__main__[0m:[36mdownload_video[0m:[36m38[0m - [1m
+[7/18] 下载: https://www.bilibili.com/video/BV1hw4m1i7xs[0m
+[32m2026-02-18 16:10:42.964[0m | [1mINFO    [0m | [36m__main__[0m:[36mdownload_video[0m:[36m48[0m - [1m[7] ✅ 成功[0m
+[32m2026-02-18 16:10:43.966[0m | [1mINFO    [0m | [36m__main__[0m:[36mdownload_video[0m:[36m38[0m - [1m
+[8/18] 下载: https://www.bilibili.com/video/BV1TC411H7Ds[0m
+[32m2026-02-18 16:10:55.368[0m | [1mINFO    [0m | [36m__main__[0m:[36mdownload_video[0m:[36m48[0m - [1m[8] ✅ 成功[0m
+[32m2026-02-18 16:10:56.369[0m | [1mINFO    [0m | [36m__main__[0m:[36mdownload_video[0m:[36m38[0m - [1m
+[9/18] 下载: https://www.bilibili.com/video/BV1tz421S7hD[0m
+[32m2026-02-18 16:11:05.835[0m | [1mINFO    [0m | [36m__main__[0m:[36mdownload_video[0m:[36m48[0m - [1m[9] ✅ 成功[0m
+[32m2026-02-18 16:11:06.836[0m | [1mINFO    [0m | [36m__main__[0m:[36mdownload_video[0m:[36m38[0m - [1m
+[10/18] 下载: https://www.bilibili.com/video/BV1CP411r7b7[0m
+[32m2026-02-18 16:11:14.273[0m | [1mINFO    [0m | [36m__main__[0m:[36mdownload_video[0m:[36m48[0m - [1m[10] ✅ 成功[0m
+[32m2026-02-18 16:11:15.274[0m | [1mINFO    [0m | [36m__main__[0m:[36mdownload_video[0m:[36m38[0m - [1m
+[11/18] 下载: https://www.bilibili.com/video/BV1Qm411R7Eh[0m
+[32m2026-02-18 16:11:24.903[0m | [1mINFO    [0m | [36m__main__[0m:[36mdownload_video[0m:[36m48[0m - [1m[11] ✅ 成功[0m
+[32m2026-02-18 16:11:25.903[0m | [1mINFO    [0m | [36m__main__[0m:[36mdownload_video[0m:[36m38[0m - [1m
+[12/18] 下载: https://www.bilibili.com/video/BV1Vc41147mG[0m
+[32m2026-02-18 16:11:35.750[0m | [1mINFO    [0m | [36m__main__[0m:[36mdownload_video[0m:[36m48[0m - [1m[12] ✅ 成功[0m
+[32m2026-02-18 16:11:36.751[0m | [1mINFO    [0m | [36m__main__[0m:[36mdownload_video[0m:[36m38[0m - [1m
+[13/18] 下载: https://www.bilibili.com/video/BV1msFDzMEMR[0m
+[32m2026-02-18 16:11:45.688[0m | [1mINFO    [0m | [36m__main__[0m:[36mdownload_video[0m:[36m48[0m - [1m[13] ✅ 成功[0m
+[32m2026-02-18 16:11:46.690[0m | [1mINFO    [0m | [36m__main__[0m:[36mdownload_video[0m:[36m38[0m - [1m
+[14/18] 下载: https://www.bilibili.com/video/BV1Z6k7YoEZP[0m
+[32m2026-02-18 16:11:52.610[0m | [1mINFO    [0m | [36m__main__[0m:[36mdownload_video[0m:[36m48[0m - [1m[14] ✅ 成功[0m
+[32m2026-02-18 16:11:53.611[0m | [1mINFO    [0m | [36m__main__[0m:[36mdownload_video[0m:[36m38[0m - [1m
+[15/18] 下载: https://www.bilibili.com/video/BV19BrBBKEhT[0m
+[32m2026-02-18 16:12:01.901[0m | [1mINFO    [0m | [36m__main__[0m:[36mdownload_video[0m:[36m48[0m - [1m[15] ✅ 成功[0m
+[32m2026-02-18 16:12:02.902[0m | [1mINFO    [0m | [36m__main__[0m:[36mdownload_video[0m:[36m38[0m - [1m
+[16/18] 下载: https://www.bilibili.com/video/BV14M411W7WV[0m
+[32m2026-02-18 16:12:13.425[0m | [1mINFO    [0m | [36m__main__[0m:[36mdownload_video[0m:[36m48[0m - [1m[16] ✅ 成功[0m
+[32m2026-02-18 16:12:14.426[0m | [1mINFO    [0m | [36m__main__[0m:[36mdownload_video[0m:[36m38[0m - [1m
+[17/18] 下载: https://www.bilibili.com/video/BV1g44y1Q7Vo[0m
+[32m2026-02-18 16:12:21.887[0m | [1mINFO    [0m | [36m__main__[0m:[36mdownload_video[0m:[36m48[0m - [1m[17] ✅ 成功[0m
+[32m2026-02-18 16:12:22.889[0m | [1mINFO    [0m | [36m__main__[0m:[36mdownload_video[0m:[36m38[0m - [1m
+[18/18] 下载: https://www.bilibili.com/video/BV1H3411j7er[0m
+[32m2026-02-18 16:12:30.587[0m | [1mINFO    [0m | [36m__main__[0m:[36mdownload_video[0m:[36m48[0m - [1m[18] ✅ 成功[0m
+[32m2026-02-18 16:12:31.588[0m | [1mINFO    [0m | [36m__main__[0m:[36m<module>[0m:[36m75[0m - [1m
+============================================================[0m
+[32m2026-02-18 16:12:31.588[0m | [1mINFO    [0m | [36m__main__[0m:[36m<module>[0m:[36m76[0m - [1m下载完成: 成功18个, 失败0个[0m
+[32m2026-02-18 16:12:31.588[0m | [1mINFO    [0m | [36m__main__[0m:[36m<module>[0m:[36m77[0m - [1m============================================================[0m

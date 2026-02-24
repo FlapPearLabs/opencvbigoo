@@ -1,0 +1,9 @@
+Command:
+pytest -q tests/test_learning_decision.py -k "quality_low_blocks_override_even_in_treatment or edge_unready_blocks_override_even_in_treatment"
+
+Result:
+2 passed, 11 deselected
+
+Checks:
+- low quality path -> should_like=false, feedback_hint=quality_low
+- edge not ready path -> should_like=false, feedback_hint=edge_unready

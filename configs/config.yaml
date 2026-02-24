@@ -1,0 +1,46 @@
+# BigO项目配置
+
+# 浏览器配置
+browser:
+  headless: false              # 是否无头模式（false方便调试）
+  timeout: 30000               # 超时时间（毫秒）
+  viewport:
+    width: 1280
+    height: 720
+
+# 检测配置
+detection:
+  model: "yolov8n.pt"          # 默认模型
+  confidence_threshold: 0.5    # 置信度阈值
+  device: "cuda"               # cuda或cpu
+  image_size: 640              # 输入图像尺寸
+
+# 决策配置（保守策略）
+decision:
+  auto_like_threshold: 0.85    # 自动点赞阈值（高置信度）
+  manual_confirm_threshold: 0.6 # 人工确认阈值（中置信度）
+  below_threshold_action: "skip" # 低于阈值动作: skip/next
+
+# 运行模式
+mode: "semi"                   # auto: 全自动, semi: 半自动
+
+# 视频平台配置
+platform:
+  name: "douyin"               # 平台名称
+  url: "https://www.douyin.com"
+  like_button_selector: ".like-button"  # 点赞按钮选择器（需要根据实际调整）
+  next_button_selector: ".next-button"  # 下一条按钮选择器
+
+# 日志配置
+logging:
+  level: "INFO"                # DEBUG, INFO, WARNING, ERROR
+  file: "logs/bigo.log"
+  max_size: "10MB"
+  backup_count: 5
+
+# 数据路径
+paths:
+  raw_videos: "data/raw/videos"
+  annotated_images: "data/annotated/images"
+  annotated_labels: "data/annotated/labels"
+  models: "data/models"

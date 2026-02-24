@@ -1,0 +1,19 @@
+F3 Real QA Execution Replay
+
+Command:
+pytest -q tests/test_learning_api.py tests/test_learning_decision.py tests/test_extension_runtime.py
+
+Result:
+45 passed
+
+Harness:
+- python scripts/learning_e2e_harness.py --sessions 48 --output .sisyphus/evidence/task-13-e2e-trend.json
+- trend_non_decreasing=true
+
+Canary (block scenario):
+- .sisyphus/evidence/task-13-canary-block.json
+- release_blocked=true
+
+Canary (pass scenario):
+- .sisyphus/evidence/final-qa/release-gate-pass.json
+- release_blocked=false, score=0.971

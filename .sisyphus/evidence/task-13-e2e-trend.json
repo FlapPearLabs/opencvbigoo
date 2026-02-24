@@ -1,0 +1,85 @@
+{
+  "sessions": 48,
+  "checkpoints": [
+    {
+      "step": 8,
+      "edge_score": 0.1
+    },
+    {
+      "step": 16,
+      "edge_score": 0.2
+    },
+    {
+      "step": 24,
+      "edge_score": 0.3
+    },
+    {
+      "step": 32,
+      "edge_score": 0.4
+    },
+    {
+      "step": 40,
+      "edge_score": 0.5
+    },
+    {
+      "step": 48,
+      "edge_score": 0.6
+    }
+  ],
+  "trend_non_decreasing": true,
+  "final_metrics": {
+    "total_events": 48,
+    "confirm_events": 48,
+    "overall_precision": 1.0,
+    "override_precision": 1.0,
+    "uncertain_precision": 0.0,
+    "shadow_diff_confirms": 48,
+    "shadow_v2_win_rate": 1.0,
+    "avg_replay_used": 0.0,
+    "avg_big_level": 0.0,
+    "avg_exposure_level": 0.0,
+    "train_limited_events": 48,
+    "last_event_ts": 1047,
+    "edge_mastery": {
+      "blur": {
+        "count": 12,
+        "precision": 1.0,
+        "mastery": 4.0,
+        "ready": true,
+        "promotable": true,
+        "confidence": 0.6
+      },
+      "occlusion": {
+        "count": 12,
+        "precision": 1.0,
+        "mastery": 4.0,
+        "ready": true,
+        "promotable": true,
+        "confidence": 0.6
+      },
+      "partial": {
+        "count": 12,
+        "precision": 1.0,
+        "mastery": 4.0,
+        "ready": true,
+        "promotable": true,
+        "confidence": 0.6
+      },
+      "low_exposure": {
+        "count": 12,
+        "precision": 1.0,
+        "mastery": 4.0,
+        "ready": true,
+        "promotable": true,
+        "confidence": 0.6
+      }
+    },
+    "sample_type_counts": {
+      "clean_pos": 0,
+      "edge_pos": 48,
+      "hard_neg": 0,
+      "neg_aux": 0,
+      "unknown": 0
+    }
+  }
+}
