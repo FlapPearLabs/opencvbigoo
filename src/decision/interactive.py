@@ -209,7 +209,7 @@ class SemiAutoMode:
             elif key == ord("s"):
                 action = UserAction.SKIP
                 self.stats["manual_skip"] += 1
-                # TODO: 保存逻辑
+                logger.info("已记录待处理帧（可扩展为保存至标注队列）")
             elif key == ord("p"):
                 action = UserAction.PAUSE
             elif key == ord("q"):

@@ -34,12 +34,9 @@ def main():
     logger = setup_logger(config.get("logging", {}))
 
     logger.info(f"🚀 BigO系统启动，模式: {args.mode}")
-    logger.info("更多功能开发中...")
 
-    # TODO: 这里将集成各个模块
-    # 1. 初始化浏览器
-    # 2. 加载检测模型
-    # 3. 启动主循环
+    logger.info("主流程入口已迁移至 run.bat；API 服务入口: src/local_api/server.py")
+    logger.info("使用 'start_api.bat' 启动 API 服务，或直接运行 'run.bat' 启动完整流程")
 
 
 if __name__ == "__main__":
