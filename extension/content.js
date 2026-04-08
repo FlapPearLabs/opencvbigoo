@@ -906,14 +906,17 @@
   function sortedBoard() {
     const arr = [...leaderboard];
     if (runtime.board === "exposure") {
+      // 露得多榜: 按 exposure 降序
       arr.sort((a, b) => Number(b.maxExposure || 0) - Number(a.maxExposure || 0));
       return arr;
     }
     if (runtime.board === "generous") {
-      arr.sort((a, b) => Number(b.generousScore || 0) - Number(a.generousScore || 0));
+      // 胸大且慷慨榜: 按 total_score 降序
+      arr.sort((a, b) => Number(b.maxTotalScore || 0) - Number(a.maxTotalScore || 0));
       return arr;
     }
-    arr.sort((a, b) => Number(b.maxRatio || 0) - Number(a.maxRatio || 0));
+    // 胸大榜: 按 normalized size_score 降序
+    arr.sort((a, b) => Number(b.maxSizeScore || 0) - Number(a.maxSizeScore || 0));
     return arr;
   }
 
@@ -935,7 +938,7 @@
     if (!settings.calibrationEnabled) return;
     if (runtime.calibExposure.length < settings.calibrationSampleCount) {
       runtime.calibExposure.push(Number(entry.maxExposure || 0));
-      runtime.calibRatio.push(Number(entry.maxRatio || 0));
+      runtime.calibRatio.push(Number(entry.maxSizeScore || 0));
       entry.calibrated = true;
     }
     if (runtime.calibExposure.length === settings.calibrationSampleCount) {
@@ -1116,7 +1119,7 @@
     boardBox.innerHTML = sortedBoard()
       .slice(0, 10)
       .map((r, i) => {
-        return `<div class="bigo-item"><div>#${i + 1} ratio=${Number(r.maxRatio || 0).toFixed(2)} exposure=${Number(r.maxExposure || 0).toFixed(2)} generous=${Number(r.generousScore || 0).toFixed(2)} miss=${Number(r.missFrames || 0)} frames=${Number(r.frames || 0)}</div><a href="${r.url}" target="_blank" rel="noreferrer">${r.url}</a></div>`;
+        return `<div class="bigo-item"><div>#${i + 1} ratio=${Number(r.maxRatio || 0).toFixed(2)} sizeScore=${Number(r.maxSizeScore || 0).toFixed(2)} totalScore=${Number(r.maxTotalScore || 0).toFixed(2)} exposure=${Number(r.maxExposure || 0).toFixed(2)} generous=${Number(r.generousScore || 0).toFixed(2)} miss=${Number(r.missFrames || 0)} frames=${Number(r.frames || 0)}</div><a href="${r.url}" target="_blank" rel="noreferrer">${r.url}</a></div>`;
       })
       .join("");
   }
@@ -1633,6 +1636,8 @@
         url,
         ts: now(),
         maxRatio: 0,
+        maxSizeScore: 0,
+        maxTotalScore: 0,
         maxExposure: 0,
         generousScore: 0,
         frames: 0,
@@ -1676,8 +1681,10 @@
       entry.ts = now();
       entry.frames += 1;
       entry.maxRatio = Math.max(entry.maxRatio, Number(infer.ratio || 0));
+      entry.maxSizeScore = Math.max(entry.maxSizeScore, Number(infer.size_score || 0));
+      entry.maxTotalScore = Math.max(entry.maxTotalScore, Number(infer.total_score || 0));
       entry.maxExposure = Math.max(entry.maxExposure, Number(infer.exposure || 0));
-      entry.generousScore = entry.maxRatio * entry.maxExposure;
+      entry.generousScore = entry.maxSizeScore * entry.maxExposure;
       entry.lastInfer = infer;
       entry.lastFrameB64 = frameB64;
       
@@ -1701,6 +1708,8 @@
         url,
         ts: entry.ts,
         maxRatio: entry.maxRatio,
+        maxSizeScore: entry.maxSizeScore,
+        maxTotalScore: entry.maxTotalScore,
         maxExposure: entry.maxExposure,
         generousScore: entry.generousScore,
         frames: entry.frames,

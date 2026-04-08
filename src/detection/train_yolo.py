@@ -13,19 +13,23 @@ from loguru import logger
 import yaml
 
 
-def prepare_data_yaml():
+def prepare_data_yaml(dataset_path: str = "data/yolo_dataset"):
     """
     准备数据配置文件
+
+    Args:
+        dataset_path: 数据集根目录路径（默认 "data/yolo_dataset"）
     """
+    # dataset_path 下应有 images/train 和 images/val 子目录
     data_config = {
-        "path": str(Path("data/annotated").absolute()),
+        "path": str(Path(dataset_path).absolute()),
         "train": "images/train",
         "val": "images/val",
         "nc": 1,  # 只有一个类别：breast
         "names": ["breast"],
     }
 
-    yaml_path = Path("data/annotated/data.yaml")
+    yaml_path = Path(dataset_path) / "data.yaml"
     yaml_path.parent.mkdir(parents=True, exist_ok=True)
 
     with open(yaml_path, "w") as f:

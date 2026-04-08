@@ -7,6 +7,7 @@ import base64
 import contextlib
 import io
 import json
+import logging
 import os
 import secrets
 import time
@@ -22,6 +23,7 @@ from numpy.typing import NDArray
 from pydantic import BaseModel, Field
 
 from src.decision.engine import Decision, DecisionEngine
+from src.detection.breast_yolo_detector import BreastYOLODetector
 from src.detection.yolov8_pose_detector import BreastSizeEstimator, YOLOv8PoseDetector
 from src.local_api.exposure_score import ExposureScorer, build_chest_roi
 from src.local_api.feedback_store import FeedbackStore
@@ -44,6 +46,8 @@ JSONDict = dict[str, object]
 JSONRows = list[JSONDict]
 ImageArray = NDArray[np.uint8]
 RouteHandler = TypeVar("RouteHandler", bound=Callable[..., object])
+REFERENCE_RATIO: float = 0.75  # approximate upper-bound of chest_to_body_ratio
+logger = logging.getLogger(__name__)
 
 
 class FastAPIRouterLike(Protocol):
@@ -123,6 +127,9 @@ class InferResponse(BaseModel):
     base_should_like: bool
     shadow_should_like_v2: bool
     learning_override_applied: bool
+    size_score: float
+    total_score: float
+    breast_detected: bool = False
     embedding: list[float]
 
 
@@ -712,6 +719,7 @@ class InferenceDeps:
     embedding_extractor: EmbeddingExtractorLike | None = None
     learning_v2_enabled: bool = False
     shutdown_handler: Callable[[], None] | None = None
+    breast_detector: BreastYOLODetector | None = None
     idle_seconds: int = 600
 
 
@@ -773,6 +781,21 @@ def build_default_deps(
         if learning_v2_enabled
         else None
     )
+    breast_detector = None
+    breast_model_path = Path(
+        "D:/opencvbigoo/data/models/breast_detector/weights/best.pt"
+    )
+    if breast_model_path.exists():
+        try:
+            breast_detector = BreastYOLODetector(
+                model_path=str(breast_model_path),
+                conf_threshold=0.25,
+            )
+            logger.info(f"✅ Breast detector loaded: {breast_model_path}")
+        except Exception as e:
+            logger.warning(f"⚠️ Breast detector load failed: {e}")
+    else:
+        logger.warning(f"⚠️ Breast detector model not found: {breast_model_path}")
 
     idle_seconds = model_cfg.idle_seconds
 
@@ -792,6 +815,7 @@ def build_default_deps(
         embedding_extractor=embedding_extractor,
         learning_v2_enabled=learning_v2_enabled,
         shutdown_handler=shutdown_handler,
+        breast_detector=breast_detector,
         idle_seconds=idle_seconds,
     )
 
@@ -1673,6 +1697,13 @@ def create_app(deps: InferenceDeps | None = None) -> FastAPIAppLike:
 
         deps.detector.conf_threshold = float(req.conf_threshold)
         detections = deps.detector.detect_array(img)
+        # Run breast detector for direct chest ROI
+        breast_detections = []
+        if deps.breast_detector is not None:
+            try:
+                breast_detections = deps.breast_detector.detect_array(img)
+            except Exception:
+                breast_detections = []
         if not detections:
             return InferResponse(
                 device=deps.device,
@@ -1707,6 +1738,9 @@ def create_app(deps: InferenceDeps | None = None) -> FastAPIAppLike:
                 base_should_like=False,
                 shadow_should_like_v2=False,
                 learning_override_applied=False,
+                size_score=0.0,
+                total_score=0.0,
+                breast_detected=False,
                 embedding=[],
             )
 
@@ -1718,13 +1752,29 @@ def create_app(deps: InferenceDeps | None = None) -> FastAPIAppLike:
         ratio = _num(estimate.get("ratio"), 0.0)
         exposure = _num(exposure_result.get("exposure"), 0.0)
 
+        # Use breast detector ROI if available (more accurate than pose estimation)
+        if breast_detections:
+            best_breast = max(
+                breast_detections, key=lambda d: _num(d.get("confidence"), 0.0)
+            )
+            breast_roi = best_breast.get("chest_roi", {})
+            # Merge breast detection ratio with pose ratio (take max for size_score)
+            breast_detection_ratio = _num(best_breast.get("chest_to_body_ratio"), 0.0)
+            ratio = max(ratio, breast_detection_ratio)
+        else:
+            breast_roi = None
+
         should_like = bool(decision.should_like)
         should_like = should_like and ratio >= float(req.near_large_threshold)
         should_like = should_like and exposure >= float(req.exposure_threshold)
         base_should_like = should_like
 
-        chest_roi_obj = exposure_result.get("chest_roi")
-        if not isinstance(chest_roi_obj, dict):
+        if breast_roi:
+            chest_roi_obj = breast_roi
+        elif isinstance(chest_roi_obj := exposure_result.get("chest_roi"), dict):
+            x1, y1, x2, y2 = build_chest_roi(best, img.shape)
+            chest_roi_obj = {"x1": x1, "y1": y1, "x2": x2, "y2": y2}
+        else:
             x1, y1, x2, y2 = build_chest_roi(best, img.shape)
             chest_roi_obj = {"x1": x1, "y1": y1, "x2": x2, "y2": y2}
 
@@ -1934,6 +1984,8 @@ def create_app(deps: InferenceDeps | None = None) -> FastAPIAppLike:
             feedback_hint = ""
 
         learning_prob = learning_prob_big_calibrated
+        size_score = _clamp01(ratio / REFERENCE_RATIO)
+        total_score = _clamp01(size_score * _clamp01(exposure))
 
         return InferResponse(
             device=deps.device,
@@ -1971,6 +2023,9 @@ def create_app(deps: InferenceDeps | None = None) -> FastAPIAppLike:
             base_should_like=base_should_like,
             shadow_should_like_v2=shadow_should_like_v2,
             learning_override_applied=learning_override_applied,
+            size_score=size_score,
+            total_score=total_score,
+            breast_detected=bool(breast_detections and len(breast_detections) > 0),
             embedding=embedding,
         )
 
