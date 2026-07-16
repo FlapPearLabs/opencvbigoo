@@ -78,3 +78,11 @@ configs/secrets.yaml
 models--*/
 tmp/
 temp/
+
+# Node.js / opencode 插件（不属于 Python 项目）
+node_modules/
+package.json
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+.npm/
