@@ -33,21 +33,23 @@ def test_package_and_unpacked_structure(tmp_path: Path):
     with zipfile.ZipFile(out_zip, "r") as zf:
         names = set(zf.namelist())
         assert "manifest.json" in names
-        assert "content_api.js" in names
+        assert "worker.js" in names
         assert "content.js" in names
         assert "style.css" in names
-        assert "icons/icon16.png" in names
-        assert "icons/icon48.png" in names
-        assert "icons/icon128.png" in names
         zf.extractall(unpack_dir)
 
     manifest_path = unpack_dir / "manifest.json"
     assert manifest_path.exists()
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
 
+    assert manifest["manifest_version"] == 3
+    assert manifest["background"]["service_worker"] == "worker.js"
+    assert set(manifest["permissions"]) == {"storage", "activeTab"}
     content_scripts = manifest.get("content_scripts", [])
     assert isinstance(content_scripts, list) and content_scripts
     first = content_scripts[0]
+    assert first["js"] == ["content.js"]
+    assert first["matches"] == ["https://www.douyin.com/*"]
 
     for js in first.get("js", []):
         assert (unpack_dir / js).exists()

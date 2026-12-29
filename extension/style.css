@@ -1,4 +1,4 @@
-/* BigO 浏览器扩展样式 - 暗色卡片化（v2） */
+/* BigO 浏览器扩展样式 - 暗色卡片化（v0.4） */
 
 .bigo-panel {
   position: fixed;
@@ -90,30 +90,12 @@
   padding: 10px 12px;
 }
 
-.bigo-card-title {
-  font-weight: 600;
-  color: #d1d5db;
-  margin-bottom: 8px;
-  font-size: 12px;
-  letter-spacing: 0.3px;
-  text-transform: uppercase;
-}
-
 /* === Current video === */
 .bigo-current {
   display: flex;
   gap: 10px;
   align-items: flex-start;
   margin-bottom: 10px;
-}
-
-.bigo-current-thumb {
-  width: 96px;
-  height: 64px;
-  object-fit: cover;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.04);
-  flex-shrink: 0;
 }
 
 .bigo-current-info {
@@ -246,101 +228,6 @@
   overflow-y: auto;
 }
 
-.bigo-board-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 8px;
-  transition: all 0.15s;
-}
-.bigo-board-item:hover { background: rgba(255, 255, 255, 0.06); }
-
-.bigo-board-rank {
-  font-size: 14px;
-  font-weight: 700;
-  color: #fbbf24;
-  width: 32px;
-  text-align: center;
-  flex-shrink: 0;
-}
-
-.bigo-thumb {
-  width: 60px;
-  height: 40px;
-  object-fit: cover;
-  border-radius: 4px;
-  background: rgba(0, 0, 0, 0.3);
-  flex-shrink: 0;
-}
-.bigo-thumb-empty {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
-  color: #4b5563;
-}
-
-.bigo-board-meta {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.bigo-board-score {
-  font-size: 13px;
-  font-weight: 700;
-  color: #f3f4f6;
-}
-
-.bigo-board-url {
-  font-size: 11px;
-  color: #9ca3af;
-  text-decoration: none;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.bigo-board-url:hover { color: #93c5fd; }
-
-.bigo-board-extra {
-  font-size: 10px;
-  color: #6b7280;
-}
-
-/* === Empty state === */
-.bigo-empty {
-  text-align: center;
-  padding: 16px 8px;
-  color: #6b7280;
-  font-size: 11px;
-  font-style: italic;
-}
-
-/* === Like list === */
-.bigo-like-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 6px;
-  font-size: 11px;
-  color: #9ca3af;
-}
-.bigo-like-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-.bigo-like-dot.acted { background: #10b981; }
-.bigo-like-dot.skip { background: #6b7280; }
-.bigo-like-time { color: #6b7280; }
-.bigo-like-score { color: #d1d5db; font-weight: 500; margin-left: auto; }
-
 /* === Advanced (collapsed) === */
 .bigo-advanced {
   background: rgba(255, 255, 255, 0.03);
@@ -389,3 +276,24 @@
 .bigo-list::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.2);
 }
+
+.bigo-panel .bigo-video-status { color: #d1d5db; font-size: 11px; }
+.bigo-panel input[type=checkbox] { appearance: auto; width: 14px; height: 14px; vertical-align: middle; accent-color: #60a5fa; }
+.bigo-panel .bigo-row label:has(input) { flex: none; cursor: pointer; }
+.bigo-panel [hidden] { display: none !important; }
+.bigo-panel .bigo-flash { font-size: 12px; text-align: left; padding: 0; }
+.bigo-panel .bigo-stats { flex-wrap: wrap; gap: 4px 10px; }
+.bigo-panel .bigo-body { gap: 9px; }
+ .bigo-panel .bigo-btn:disabled { opacity: .55; cursor: default; }
+.bigo-panel .bigo-model { color: #65e3c3; font-size: 12px; margin-bottom: 4px; }
+.bigo-panel .bigo-version { font-size: 11px; color: #93c5fd; }
+.bigo-panel [data-bigo=run] { margin-left: auto; font-weight: 600; }
+.bigo-panel .bigo-title:has(.on) + [data-bigo=run] { background: #b42340; border-color: #c83450; }
+.bigo-panel summary { cursor: pointer; }
+.bigo-panel .bigo-stats { justify-content: space-between; }
+.bigo-panel .bigo-current + .bigo-row button { flex: 1; }
+.bigo-panel .bigo-row:has(input[type=checkbox]) { justify-content: space-between; }
+.bigo-panel .bigo-row label { display: flex; align-items: center; gap: 4px; }
+.bigo-panel .bigo-row input { margin: 0; }
+.bigo-panel [data-bigo=leaderboard] { color:#9ca3af; font-size:12px; }
+.bigo-panel:has(.bigo-body[style*="none"]) { width: min(295px, calc(100vw - 24px)); }

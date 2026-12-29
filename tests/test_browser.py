@@ -12,6 +12,13 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 from browser.controller import BrowserController
 
 
+@pytest.fixture
+def local_page(tmp_path):
+    page = tmp_path / "player.html"
+    page.write_text('<title>BigO</title><main style="height:1800px">Player</main><footer>End</footer>', encoding="utf-8")
+    return page.as_uri()
+
+
 class TestBrowserController:
     """浏览器控制器测试类"""
 
@@ -22,6 +29,13 @@ class TestBrowserController:
         assert result is True, "浏览器启动失败"
         controller.close()
 
+    def test_navigate_local(self, local_page):
+        with BrowserController(headless=True) as controller:
+            assert controller.navigate(local_page)
+            assert controller.page.url == local_page
+            assert controller.page.title() == "BigO"
+
+    @pytest.mark.browser_slow
     def test_navigate_to_baidu(self):
         """测试能否访问百度（国内可访问）"""
         with BrowserController(headless=True) as controller:
@@ -29,10 +43,10 @@ class TestBrowserController:
             assert result is True, "导航到百度失败"
             assert "baidu" in controller.page.url
 
-    def test_screenshot(self):
+    def test_screenshot(self, local_page):
         """测试截图功能"""
         with BrowserController(headless=True) as controller:
-            controller.navigate("https://www.baidu.com")
+            assert controller.navigate(local_page)
 
             # 截图保存路径
             screenshot_path = Path("tests/test_output/test_screenshot.png")
@@ -63,10 +77,10 @@ class TestBrowserController:
             )
             assert found, "未找到搜索框"
 
-    def test_full_page_screenshot(self):
+    def test_full_page_screenshot(self, local_page):
         """测试整页截图"""
         with BrowserController(headless=True) as controller:
-            controller.navigate("https://www.baidu.com")
+            assert controller.navigate(local_page)
 
             screenshot_path = Path("tests/test_output/test_fullpage.png")
             screenshot_path.parent.mkdir(parents=True, exist_ok=True)

@@ -133,7 +133,7 @@ class LearningModel:
         )
 
         all_pkls = sorted(
-            self.snapshots_dir.glob("*.pkl"), key=lambda p: p.stat().st_mtime
+            self.snapshots_dir.glob("*.pkl"), key=lambda p: int(p.stem) if p.stem.isdecimal() else 0
         )
         while len(all_pkls) > self.max_snapshots:
             old = all_pkls.pop(0)
@@ -233,11 +233,12 @@ class LearningModel:
             int(self.meta.get("weak_neg_samples", 0)) + weak_inc
         )
         self.meta["total_samples"] = int(self.meta.get("total_samples", 0)) + used
-        prev_ver = _num(self.meta.get("model_version"), 0.0)
-        cur_ver = float(int(time.time() * 1000))
-        if cur_ver <= prev_ver:
-            cur_ver = prev_ver + 1.0
-        self.meta["model_version"] = str(int(cur_ver))
+        # 版本在磁盘上是十进制字符串。回滚后保留的快照也不能覆盖。
+        last = max((int(p.stem) for p in self.snapshots_dir.glob("*.pkl") if p.stem.isdecimal()), default=0)
+        current = str(self.meta.get("model_version", ""))
+        if current.isdecimal():
+            last = max(last, int(current))
+        self.meta["model_version"] = str(max(int(time.time() * 1000), last + 1))
         self.meta["override_prob"] = self.override_prob
         self.meta["min_pos_samples"] = self.min_pos_samples
         self.meta["embedding_dim"] = self.embedding_dim
@@ -268,7 +269,7 @@ class LearningModel:
 
     def rollback(self) -> bool:
         cur = str(self.meta.get("model_version", ""))
-        pkls = sorted(self.snapshots_dir.glob("*.pkl"), key=lambda p: p.stat().st_mtime)
+        pkls = sorted(self.snapshots_dir.glob("*.pkl"), key=lambda p: int(p.stem) if p.stem.isdecimal() else 0)
         if len(pkls) < 2:
             return False
 

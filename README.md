@@ -2,6 +2,12 @@
 
 基于OpenCV + YOLOv8 + Playwright的短视频自动识别与点赞系统。
 
+## 浏览器扩展 0.4.0
+
+Windows 请先看[安装和自检说明](README-local.md)。将 extension 目录加载为已解压的扩展，双击 start_bigo.bat。首次自动安装本地推理依赖。服务启动后，在打开的推荐页点击“一键自检”。默认只看榜单，三个自动操作都需要手动开启。只在已确认是成年人的内容上使用。
+
+仓库保留原有训练和 Playwright 脚本。使用扩展时无需同时启动旧控制器。若使用 GitHub 下载的整仓源码，解压后进入含 start_bigo.bat 的目录再操作。
+
 ## 🎯 项目特点
 
 - **胶水编程**：集成现成模型，不重复造轮子
@@ -30,7 +36,7 @@ BigO/
 └── README.md              # 项目说明
 ```
 
-## 🚀 快速开始
+## 原有命令行工具与开发环境
 
 ### 1. 环境安装
 
@@ -51,11 +57,12 @@ playwright install chromium
 ### 2. 运行测试
 
 ```bash
-# 运行所有测试
-pytest tests/
+# 默认测试集，需另装 httpx
+python -m pip install httpx
+python -m pytest tests/
 
-# 运行特定测试
-pytest tests/test_browser.py -v
+# 外站连通性测试，需要能访问百度
+python -m pytest tests/test_browser.py -m browser_slow -v
 ```
 
 ### 3. 启动程序

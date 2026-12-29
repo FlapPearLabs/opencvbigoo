@@ -72,7 +72,7 @@ class BreastYOLODetector:
             image: numpy 图像数组，格式为 (H, W, C)
 
         Returns:
-            检测结果列表；失败时返回空列表
+            无目标时返回空列表，推理失败时向调用方报告错误
         """
         try:
             if not isinstance(image, np.ndarray) or image.ndim < 2:
@@ -83,7 +83,7 @@ class BreastYOLODetector:
             return self._parse_results(results)
         except Exception as e:
             logger.error(f"数组检测失败: {e}")
-            return []
+            raise
 
     def _parse_results(self, results) -> List[Dict]:
         """将 YOLO 返回结果转换为统一字典列表。"""
