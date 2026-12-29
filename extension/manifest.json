@@ -1,29 +1,16 @@
 {
   "manifest_version": 3,
   "name": "BigO Local Inference",
-  "version": "0.2.0",
-  "description": "Douyin page helper that calls local inference (CPU/GPU) via http://127.0.0.1:17860",
-  "permissions": ["storage"],
-  "host_permissions": ["https://www.douyin.com/*", "http://127.0.0.1:17860/*"],
-  "icons": {
-    "16": "icons/icon16.png",
-    "48": "icons/icon48.png",
-    "128": "icons/icon128.png"
-  },
-  "action": {
-    "default_title": "BigO Local Inference",
-    "default_icon": {
-      "16": "icons/icon16.png",
-      "48": "icons/icon48.png",
-      "128": "icons/icon128.png"
-    }
-  },
-  "content_scripts": [
-    {
-      "matches": ["https://www.douyin.com/*"],
-      "js": ["content_api.js", "content.js"],
-      "css": ["style.css"],
-      "run_at": "document_idle"
-    }
-  ]
+  "version": "0.4.0",
+  "description": "在当前抖音视频上运行本地检测与排行。点击工具栏图标允许跨域视频取帧。",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "action": {"default_title": "BigO · 允许当前标签页跨域取帧 / 展开面板"},
+  "background": {"service_worker": "worker.js"},
+  "content_scripts": [{
+    "matches": ["https://www.douyin.com/*"],
+    "js": ["content.js"],
+    "css": ["style.css"],
+    "run_at": "document_idle"
+  }]
 }

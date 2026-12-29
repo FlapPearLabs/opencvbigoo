@@ -86,3 +86,7 @@ package-lock.json
 yarn.lock
 pnpm-lock.yaml
 .npm/
+
+# Local inference runtime and downloaded auxiliary model
+.bigo-env/
+data/models/nudenet-*/

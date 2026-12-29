@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-import importlib
+import os
+from pathlib import Path
 from typing import Any, Mapping, cast
 
 import cv2
@@ -60,118 +61,62 @@ def compute_exposure_score(
 
 
 class ExposureScorer:
-    """NudeNet + MediaPipe(可选) + 兜底肤色阈值的暴露评分。"""
+    """OpenCV 在整帧上执行 NudeNet 3.4.2，只接受匹配区域的结果。"""
 
     def __init__(self, breast_weight: float = 0.7):
         self.breast_weight = breast_weight
-        self._nudenet_detector: Any = None
-        self._mediapipe_segmenter: Any = None
+        path = Path(__file__).resolve().parents[2] / "data/models/nudenet-3.4.2/320n.onnx"
+        self.net = None
+        if os.environ.get("BIGO_AUX") != "0" and path.is_file():
+            self.net = cv2.dnn.readNetFromONNX(str(path))
+        self.mode = "NudeNet 320n" if self.net is not None else "skin"
+        self.maximum = 1.0 if self.net is not None else round(1.0 - breast_weight, 4)
 
-        try:
-            nudenet = importlib.import_module("nudenet")
-            nude_detector_cls = getattr(nudenet, "NudeDetector")
-            self._nudenet_detector = nude_detector_cls()
-        except Exception:
-            self._nudenet_detector = None
-
-        try:
-            mp = importlib.import_module("mediapipe")
-            self._mediapipe_segmenter = (
-                mp.solutions.selfie_segmentation.SelfieSegmentation(model_selection=0)
-            )
-        except Exception:
-            self._mediapipe_segmenter = None
-
-    def _nudenet_breast_exposed_score(self, roi_bgr: NDArray[np.generic]) -> float:
-        detector = self._nudenet_detector
-        if detector is None:
-            return 0.0
-
-        try:
-            detections = detector.detect(roi_bgr)
-        except Exception:
-            return 0.0
-
-        if not isinstance(detections, list):
-            return 0.0
-
-        max_score = 0.0
-        for det in detections:
-            if not isinstance(det, dict):
+    @staticmethod
+    def match_aux(regions, roi):
+        left, top, right, bottom = roi
+        scores = {3: 0.0, 16: 0.0}
+        for x1, y1, x2, y2, confidence, cls in regions:
+            area = (x2-x1)*(y2-y1)
+            if area <= 0 or not (left <= (x1+x2)/2 <= right and top <= (y1+y2)/2 <= bottom):
                 continue
-            klass = str(det.get("class", ""))
-            if klass != "FEMALE_BREAST_EXPOSED":
+            overlap = max(0, min(right,x2)-max(left,x1)) * max(0, min(bottom,y2)-max(top,y1))
+            if overlap >= 0.5 * area:
+                scores[cls] = max(scores[cls], float(confidence))
+        return scores[3], scores[16]
+
+    def _aux(self, image, roi):
+        if self.net is None:
+            return 0.0, 0.0
+        # 3.4.2 的 ndarray 路径使用右下补边和 BGR 排列。3 / 16 分别对应露出与覆盖。
+        height, width = image.shape[:2]
+        side = max(width,height)
+        padded = cv2.copyMakeBorder(image,0,side-height,0,side-width,cv2.BORDER_CONSTANT)
+        self.net.setInput(cv2.dnn.blobFromImage(padded,1/255.,(320,320),swapRB=False))
+        pred = self.net.forward()[0].T
+        labels = pred[:,4:].argmax(axis=1)
+        regions = []
+        for row, cls in zip(pred, labels):
+            if cls not in (3,16) or row[4+cls] < .25:
                 continue
-            score = _num(det.get("score"), 0.0)
-            if score > max_score:
-                max_score = score
+            x,y,w,h = row[:4] * (side/320.)
+            regions.append((x-w/2,y-h/2,x+w/2,y+h/2,row[4+cls],int(cls)))
+        return self.match_aux(regions, roi)
 
-        return min(1.0, max(0.0, max_score))
-
-    def _skin_ratio_fallback(self, roi_bgr: NDArray[np.generic]) -> float:
-        roi_any = cast(Any, roi_bgr)
-        hsv = cv2.cvtColor(roi_any, cv2.COLOR_BGR2HSV)
-        lower = np.array([0, 30, 60], dtype=np.uint8)
-        upper = np.array([25, 180, 255], dtype=np.uint8)
-        skin_mask = cv2.inRange(hsv, lower, upper)
-
-        total = skin_mask.size
-        if total <= 0:
-            return 0.0
-        return float(np.count_nonzero(skin_mask)) / float(total)
-
-    def _skin_ratio(self, roi_bgr: NDArray[np.generic]) -> float:
-        segmenter = self._mediapipe_segmenter
-        if segmenter is None:
-            return self._skin_ratio_fallback(roi_bgr)
-
-        try:
-            roi_any = cast(Any, roi_bgr)
-            rgb = cv2.cvtColor(roi_any, cv2.COLOR_BGR2RGB)
-            result = segmenter.process(rgb)
-            seg = getattr(result, "segmentation_mask", None)
-            if seg is None:
-                return self._skin_ratio_fallback(roi_bgr)
-
-            person_mask = seg > 0.5
-            person_count = int(np.count_nonzero(person_mask))
-            if person_count <= 0:
-                return 0.0
-
-            hsv = cv2.cvtColor(roi_any, cv2.COLOR_BGR2HSV)
-            lower = np.array([0, 30, 60], dtype=np.uint8)
-            upper = np.array([25, 180, 255], dtype=np.uint8)
-            skin_mask = cv2.inRange(hsv, lower, upper) > 0
-
-            skin_person = np.logical_and(person_mask, skin_mask)
-            return float(np.count_nonzero(skin_person)) / float(person_count)
-        except Exception:
-            return self._skin_ratio_fallback(roi_bgr)
-
-    def score(
-        self,
-        image: NDArray[np.generic],
-        detection: Mapping[str, object],
-    ) -> dict[str, object]:
-        x1, y1, x2, y2 = build_chest_roi(detection, image.shape)
-        roi = image[y1:y2, x1:x2]
-
-        if roi.size == 0:
-            breast_exposed = 0.0
-            skin_ratio = 0.0
-        else:
-            breast_exposed = self._nudenet_breast_exposed_score(roi)
-            skin_ratio = self._skin_ratio(roi)
-
-        exposure = compute_exposure_score(
-            breast_exposed=breast_exposed,
-            skin_ratio=skin_ratio,
-            breast_weight=self.breast_weight,
-        )
-
+    def score(self, image: NDArray[np.generic], detection: Mapping[str, object]) -> dict[str, object]:
+        roi = build_chest_roi(detection, image.shape)
+        x1,y1,x2,y2 = roi
+        crop = image[y1:y2,x1:x2]
+        exposed = covered = skin = 0.0
+        if crop.size:
+            hsv = cv2.cvtColor(cast(Any,crop),cv2.COLOR_BGR2HSV)
+            mask = cv2.inRange(hsv,(0,30,60),(25,180,255))
+            skin = float(np.count_nonzero(mask) / mask.size)
+            exposed, covered = self._aux(image,roi)
+        # 冲突时以占优类别为准；覆盖结果降低衣物颜色造成的误报。
+        evidence = exposed if exposed > covered else 0.0
         return {
-            "breast_exposed": float(breast_exposed),
-            "skin_ratio": float(skin_ratio),
-            "exposure": float(exposure),
-            "chest_roi": {"x1": x1, "y1": y1, "x2": x2, "y2": y2},
+            "exposure":compute_exposure_score(evidence,skin*(1-covered),self.breast_weight),
+            "breast_exposed":exposed, "breast_covered":covered, "skin_ratio":skin,
+            "chest_roi":{"x1":x1,"y1":y1,"x2":x2,"y2":y2},
         }

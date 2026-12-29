@@ -71,7 +71,7 @@ class DecisionEngine:
         logger.info(f"  最小胸部比例: {min_chest_ratio}")
         logger.info(f"  保守模式: {conservative}")
 
-    def make_decision(self, detections: List[Dict]) -> Decision:
+    def make_decision(self, detections: List[Dict], *, min_ratio: float | None = None) -> Decision:
         """
         根据检测结果做出决策
 
@@ -90,6 +90,8 @@ class DecisionEngine:
                 detections=[],
             )
 
+        minimum = self.min_chest_ratio if min_ratio is None else min_ratio
+        auto_minimum = self.min_chest_ratio * 1.1 if min_ratio is None else min_ratio
         # 转换检测结果
         results = []
         for det in detections:
@@ -97,7 +99,7 @@ class DecisionEngine:
                 box=det.get("box", [0, 0, 0, 0]),
                 confidence=det.get("confidence", 0),
                 chest_ratio=det.get("chest_to_body_ratio", 0),
-                is_large=det.get("chest_to_body_ratio", 0) > self.min_chest_ratio,
+                is_large=det.get("chest_to_body_ratio", 0) >= minimum,
             )
             results.append(result)
 
@@ -117,8 +119,8 @@ class DecisionEngine:
             if (
                 has_large_breast
                 and best_result.confidence >= self.auto_like_threshold
-                and best_result.chest_ratio >= self.min_chest_ratio * 1.1
-            ):  # 留10%余量
+                and best_result.chest_ratio >= auto_minimum
+            ):
                 return Decision(
                     level=DecisionLevel.AUTO_LIKE,
                     should_like=True,

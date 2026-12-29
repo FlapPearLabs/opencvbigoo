@@ -76,7 +76,8 @@ def test_train_predict(tmp_path: Path):
     assert model.status()["active"] is True
 
 
-def test_rollback(tmp_path: Path):
+def test_rollback(tmp_path: Path, monkeypatch):
+    monkeypatch.setattr("src.local_api.learning_model.time.time", lambda: 1700000000.0)
     model = LearningModel(base_dir=tmp_path, min_pos_samples=1, override_prob=0.9)
     model.train_incremental([_sample("pos", 0.8, 0.7), _sample("weak_neg", 0.2, 0.1)])
     v1 = model.status()["model_version"]
@@ -87,6 +88,8 @@ def test_rollback(tmp_path: Path):
     assert v1 != v2
     assert model.rollback() is True
     assert model.status()["model_version"] == v1
+    model.train_incremental([_sample("pos", 0.9, 0.8)])
+    assert int(model.status()["model_version"]) > int(v2)
 
 
 def test_neg_samples_are_tracked(tmp_path: Path):
